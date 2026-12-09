@@ -1,314 +1,607 @@
+
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Download My App</title>
-    
-    <!-- Load Tailwind CSS -->
+    <title>A Special Question For You ❤️</title>
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Load Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    
-    <!-- Load FontAwesome for Icons -->
+    <!-- Google Fonts: Poppins & Dancing Script for romantic headings -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for cute icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    <!-- Configure Tailwind -->
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    },
-                    colors: {
-                        primary: '#4F46E5', // Indigo 600
-                        secondary: '#10B981', // Emerald 500
-                    }
-                }
-            }
-        }
-    </script>
+    <!-- Canvas Confetti for the grand celebration -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <!-- Tone.js for romantic chime sound effects -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
 
     <style>
-        /* Custom floating animation for the app mockup */
-        @keyframes float {
-            0% { transform: translateY(0px); }
-            50% { transform: translateY(-20px); }
-            100% { transform: translateY(0px); }
+        /* Custom Romantic Styling & Keyframe Animations */
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden; /* Prevents scrollbars when buttons dodge around */
+            background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 50%, #fda085 100%);
+            background-size: 200% 200%;
+            animation: gradientBG 12s ease infinite;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
         }
-        .animate-float {
-            animation: float 6s ease-in-out infinite;
+
+        .font-romantic {
+            font-family: 'Dancing Script', cursive;
         }
-        .glass-effect {
-            background: rgba(255, 255, 255, 0.85);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.3);
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Floating Hearts Background Animation */
+        .floating-heart {
+            position: absolute;
+            bottom: -50px;
+            color: rgba(255, 255, 255, 0.45);
+            pointer-events: none;
+            animation: floatUp linear forwards;
+            z-index: 1;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.8;
+            }
+            85% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-115vh) rotate(360deg) scale(1.3);
+                opacity: 0;
+            }
+        }
+
+        /* Card Entrance & Exit Transitions */
+        .card-enter {
+            animation: cardPopIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        .card-exit {
+            animation: cardFadeOut 0.35s ease-in forwards;
+        }
+
+        @keyframes cardPopIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.8) translateY(30px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        @keyframes cardFadeOut {
+            0% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(0.85) translateY(-30px);
+            }
+        }
+
+        /* Heartbeat Pulse Animation */
+        .heartbeat {
+            animation: heartbeat 1.4s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            15% { transform: scale(1.22); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.15); }
+            60% { transform: scale(1); }
+        }
+
+        /* Smooth Dodging Button Transition */
+        .dodging-btn {
+            transition: left 0.28s cubic-bezier(0.25, 1, 0.5, 1), top 0.28s cubic-bezier(0.25, 1, 0.5, 1), transform 0.2s ease;
+            touch-action: manipulation;
+        }
+
+        /* Glassmorphism Card */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 2px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 25px 50px -12px rgba(225, 29, 72, 0.35);
         }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased overflow-x-hidden">
+<body class="h-screen w-screen flex items-center justify-center relative p-4">
 
-    <nav class="fixed w-full z-50 glass-effect shadow-sm">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between h-20 items-center">
-                <div class="flex items-center gap-3">
-                    <!-- App Logo Placeholder -->
-                    <div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center text-white shadow-lg shadow-primary/30">
-                        <i class="fa-solid fa-mobile-screen-button text-xl"></i>
-                    </div>
-                    <span class="font-bold text-2xl tracking-tight text-slate-900">Venter App</span>
-                </div>
-                <div>
-                    <a href="#download" class="hidden md:inline-flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white px-5 py-2.5 rounded-full font-medium transition-all transform hover:scale-105">
-                        <i class="fa-solid fa-download"></i> Get App
-                    </a>
-                </div>
-            </div>
-        </div>
-    </nav>
+    <!-- Container for Floating Background Hearts -->
+    <div id="hearts-container" class="fixed inset-0 pointer-events-none overflow-hidden z-0"></div>
 
-    <main class="pt-28 pb-16 lg:pt-40 lg:pb-24 overflow-hidden relative">
-        <!-- Background decoration -->
-        <div class="absolute top-0 left-1/2 w-full -translate-x-1/2 h-full z-0 pointer-events-none">
-            <div class="absolute top-[-10%] right-[-5%] w-[500px] h-[500px] rounded-full bg-primary/10 blur-3xl"></div>
-            <div class="absolute bottom-[10%] left-[-10%] w-[600px] h-[600px] rounded-full bg-secondary/10 blur-3xl"></div>
-        </div>
-
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="flex flex-col lg:flex-row items-center gap-12 lg:gap-8">
-                
-                <!-- Text Content -->
-                <div class="w-full lg:w-1/2 text-center lg:text-left pt-10 lg:pt-0">
-                    <div class="inline-block px-4 py-1.5 rounded-full bg-indigo-100 text-primary font-semibold text-sm mb-6 border border-indigo-200">
-                        ✨ Version 1.0.0 is Live
-                    </div>
-                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 leading-tight mb-6">
-                        Experience the ultimate <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">mobile app</span>.
-                    </h1>
-                    <p class="text-lg md:text-xl text-slate-600 mb-10 max-w-2xl mx-auto lg:mx-0">
-                        Fast, secure, and incredibly easy to use. Download the official APK directly to your device and get started in seconds.
-                    </p>
-                    
-                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4" id="download">
-                        <!-- Updated href to explicitly point to the current directory and added validation check -->
-                        <a href="./MyWebApp.apk" download="MyWebApp.apk" onclick="checkDownload(event)" class="w-full sm:w-auto flex items-center justify-center gap-3 bg-gradient-to-r from-primary to-indigo-500 hover:from-indigo-600 hover:to-indigo-700 text-white px-8 py-4 rounded-2xl font-bold text-lg shadow-xl shadow-primary/30 transition-all transform hover:-translate-y-1">
-                            <i class="fa-brands fa-android text-2xl"></i>
-                            <div class="text-left">
-                                <div class="text-xs font-medium opacity-80">Download for</div>
-                                <div>Android (APK)</div>
-                            </div>
-                        </a>
-                        
-                        <div class="text-sm text-slate-500 flex items-center gap-2">
-                            <i class="fa-solid fa-shield-halved text-secondary"></i> 100% Safe & Secure
-                        </div>
-                    </div>
-                </div>
-
-                <!-- App Mockup Image -->
-                <div class="w-full lg:w-1/2 flex justify-center mt-12 lg:mt-0 relative">
-                    <div class="relative w-64 h-[500px] md:w-80 md:h-[600px] animate-float">
-                        <!-- Phone Frame -->
-                        <div class="absolute inset-0 bg-slate-900 rounded-[3rem] shadow-2xl border-[8px] border-slate-800 overflow-hidden z-10 flex flex-col">
-                            <!-- Notch -->
-                            <div class="absolute top-0 inset-x-0 h-6 bg-slate-800 rounded-b-3xl w-1/2 mx-auto z-20"></div>
-                            
-                            <!-- Fake App UI -->
-                            <div class="flex-1 bg-slate-50 flex flex-col">
-                                <div class="h-48 bg-gradient-to-br from-primary to-secondary p-6 text-white flex flex-col justify-end rounded-b-3xl">
-                                    <h2 class="text-2xl font-bold">Welcome back!</h2>
-                                    <p class="opacity-80 text-sm">Here is your dashboard</p>
-                                </div>
-                                <div class="p-6 flex-1 flex flex-col gap-4">
-                                    <div class="h-24 bg-white rounded-2xl shadow-sm border border-slate-100 flex items-center p-4 gap-4">
-                                        <div class="w-12 h-12 rounded-full bg-indigo-100 flex items-center justify-center text-primary"><i class="fa-solid fa-chart-pie"></i></div>
-                                        <div class="flex-1">
-                                            <div class="h-4 bg-slate-200 rounded w-3/4 mb-2"></div>
-                                            <div class="h-3 bg-slate-100 rounded w-1/2"></div>
-                                        </div>
-                                    </div>
-                                    <div class="h-24 bg-white rounded-2xl shadow-sm border border-slate-100 flex items-center p-4 gap-4">
-                                        <div class="w-12 h-12 rounded-full bg-emerald-100 flex items-center justify-center text-secondary"><i class="fa-solid fa-bolt"></i></div>
-                                        <div class="flex-1">
-                                            <div class="h-4 bg-slate-200 rounded w-2/3 mb-2"></div>
-                                            <div class="h-3 bg-slate-100 rounded w-4/5"></div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- Background glow behind phone -->
-                        <div class="absolute inset-0 bg-primary/20 blur-2xl rounded-full scale-90 z-0"></div>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </main>
-
-    <section class="py-20 bg-white border-y border-slate-100">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-16">
-                <h2 class="text-3xl font-bold text-slate-900 mb-4">How to Install the APK</h2>
-                <p class="text-slate-600 text-lg">Since you are downloading the app directly from our website instead of the Play Store, follow these three simple steps to install it.</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <!-- Step 1 -->
-                <div class="bg-slate-50 rounded-3xl p-8 border border-slate-100 relative overflow-hidden group hover:shadow-lg transition-all">
-                    <div class="w-14 h-14 bg-white rounded-2xl flex items-center justify-center text-primary text-2xl font-bold shadow-sm mb-6 border border-slate-100">1</div>
-                    <h3 class="text-xl font-bold text-slate-900 mb-3">Download the File</h3>
-                    <p class="text-slate-600">Tap the download button above. The browser will download an `.apk` file to your device.</p>
-                    <i class="fa-solid fa-download absolute -bottom-6 -right-6 text-9xl text-slate-200 group-hover:text-indigo-100 transition-colors z-0 opacity-50"></i>
-                </div>
-
-                <!-- Step 2 -->
-                <div class="bg-slate-50 rounded-3xl p-8 border border-slate-100 relative overflow-hidden group hover:shadow-lg transition-all">
-                    <div class="w-14 h-14 bg-white rounded-2xl flex items-center justify-center text-primary text-2xl font-bold shadow-sm mb-6 border border-slate-100">2</div>
-                    <h3 class="text-xl font-bold text-slate-900 mb-3">Enable Unknown Sources</h3>
-                    <p class="text-slate-600">Go to your phone's <strong>Settings > Security</strong> and toggle on "Install from Unknown Sources" or "Allow from this source".</p>
-                    <i class="fa-solid fa-gear absolute -bottom-6 -right-6 text-9xl text-slate-200 group-hover:text-indigo-100 transition-colors z-0 opacity-50"></i>
-                </div>
-
-                <!-- Step 3 -->
-                <div class="bg-slate-50 rounded-3xl p-8 border border-slate-100 relative overflow-hidden group hover:shadow-lg transition-all">
-                    <div class="w-14 h-14 bg-white rounded-2xl flex items-center justify-center text-primary text-2xl font-bold shadow-sm mb-6 border border-slate-100">3</div>
-                    <h3 class="text-xl font-bold text-slate-900 mb-3">Install & Open</h3>
-                    <p class="text-slate-600">Open your File Manager, tap on the downloaded APK file, click "Install", and enjoy the app!</p>
-                    <i class="fa-solid fa-circle-check absolute -bottom-6 -right-6 text-9xl text-slate-200 group-hover:text-emerald-100 transition-colors z-0 opacity-50"></i>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="py-20 bg-slate-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-3xl font-bold text-slate-900 mb-4">Why you'll love it</h2>
-            </div>
-            
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
-                    <div class="w-12 h-12 bg-indigo-50 rounded-xl flex items-center justify-center text-primary mb-4 text-xl">
-                        <i class="fa-solid fa-bolt"></i>
-                    </div>
-                    <h4 class="font-bold text-slate-900 mb-2">Lightning Fast</h4>
-                    <p class="text-slate-500 text-sm">Optimized for speed and minimal battery consumption.</p>
-                </div>
-                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
-                    <div class="w-12 h-12 bg-emerald-50 rounded-xl flex items-center justify-center text-secondary mb-4 text-xl">
-                        <i class="fa-solid fa-lock"></i>
-                    </div>
-                    <h4 class="font-bold text-slate-900 mb-2">Secure Design</h4>
-                    <p class="text-slate-500 text-sm">Your data never leaves your device without your permission.</p>
-                </div>
-                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
-                    <div class="w-12 h-12 bg-rose-50 rounded-xl flex items-center justify-center text-rose-500 mb-4 text-xl">
-                        <i class="fa-solid fa-wand-magic-sparkles"></i>
-                    </div>
-                    <h4 class="font-bold text-slate-900 mb-2">Beautiful UI</h4>
-                    <p class="text-slate-500 text-sm">A clean, modern interface that is a joy to navigate.</p>
-                </div>
-                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
-                    <div class="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center text-blue-500 mb-4 text-xl">
-                        <i class="fa-solid fa-moon"></i>
-                    </div>
-                    <h4 class="font-bold text-slate-900 mb-2">Dark Mode</h4>
-                    <p class="text-slate-500 text-sm">Easy on the eyes, seamlessly matching your system theme.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <footer class="bg-slate-900 text-slate-400 py-12 border-t border-slate-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
-            <div class="flex items-center gap-2 text-white">
-                <i class="fa-solid fa-mobile-screen-button"></i>
-                <span class="font-bold text-lg tracking-tight">Venter App</span>
-            </div>
-            <div class="text-sm">
-                &copy; <span id="year"></span> Venter App. All rights reserved.
-            </div>
-            <div class="flex gap-4">
-                <a href="#" class="hover:text-white transition-colors"><i class="fa-brands fa-twitter text-xl"></i></a>
-                <a href="#" class="hover:text-white transition-colors"><i class="fa-brands fa-github text-xl"></i></a>
-                <a href="#" class="hover:text-white transition-colors"><i class="fa-brands fa-discord text-xl"></i></a>
-            </div>
-        </div>
-    </footer>
-
-    <!-- Error Modal for Missing File -->
-    <div id="errorModal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm px-4 opacity-0 transition-opacity duration-300">
-        <div class="bg-white rounded-3xl shadow-2xl max-w-md w-full p-8 text-center transform scale-95 transition-transform duration-300" id="errorModalContent">
-            <div class="w-20 h-20 bg-rose-100 rounded-full flex items-center justify-center text-rose-500 mx-auto mb-6 text-4xl">
-                <i class="fa-solid fa-triangle-exclamation"></i>
-            </div>
-            <h3 class="text-2xl font-bold text-slate-900 mb-3">File Not Found</h3>
-            <p class="text-slate-600 mb-8">
-                The file <strong>MyWebApp.apk</strong> is missing. Please ensure you have uploaded it to the exact same folder as this webpage.
-            </p>
-            <button onclick="closeModal()" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-medium py-3.5 rounded-xl transition-colors">
-                I Understand
-            </button>
-        </div>
+    <!-- Floating Funny Taunt Toast when user tries to click the forbidden button -->
+    <div id="taunt-toast" class="fixed top-6 left-1/2 transform -translate-x-1/2 bg-white/95 text-rose-600 font-semibold px-5 py-2.5 rounded-full shadow-xl border border-rose-200 z-50 transition-all duration-300 opacity-0 -translate-y-4 pointer-events-none text-sm sm:text-base whitespace-nowrap">
+        Nice try! Yeh option allowed nahi hai 😜❤️
     </div>
 
-    <script>
-        // Set current year in footer
-        document.getElementById('year').textContent = new Date().getFullYear();
+    <!-- Main Question Card -->
+    <main id="question-card" class="glass-card rounded-3xl w-full max-w-md p-6 sm:p-8 text-center relative z-10 card-enter">
+        
+        <!-- Progress Dots -->
+        <div id="progress-dots" class="flex justify-center gap-2 mb-5">
+            <span class="h-2.5 w-8 rounded-full bg-rose-500 transition-all duration-300"></span>
+            <span class="h-2.5 w-2.5 rounded-full bg-rose-200 transition-all duration-300"></span>
+            <span class="h-2.5 w-2.5 rounded-full bg-rose-200 transition-all duration-300"></span>
+            <span class="h-2.5 w-2.5 rounded-full bg-rose-200 transition-all duration-300"></span>
+        </div>
 
-        // Check if file exists before downloading
-        async function checkDownload(event) {
-            const link = event.currentTarget;
-            const url = link.getAttribute('href');
-            
-            try {
-                // Try to fetch only the headers to see if the file exists (avoiding full download in JS)
-                const response = await fetch(url, { method: 'HEAD' });
-                
-                if (!response.ok) {
-                    // File not found (404) or other error
-                    event.preventDefault(); // Stop the broken download
-                    showModal();
+        <!-- Cute Animated Icon / Emoji Badge -->
+        <div id="question-icon" class="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-tr from-rose-100 to-pink-200 flex items-center justify-center shadow-inner text-4xl sm:text-5xl heartbeat">
+            💖
+        </div>
+
+        <!-- Question Subtitle / Step Indicator -->
+        <p id="step-label" class="text-xs font-bold uppercase tracking-widest text-rose-400 mb-1">
+            Question 1 of 4
+        </p>
+
+        <!-- Question Title -->
+        <h1 id="question-text" class="text-2xl sm:text-3xl font-bold text-gray-800 mb-2 leading-snug">
+            Do You Love Me? ❤️
+        </h1>
+
+        <!-- Cute Romantic Subtext -->
+        <p id="question-subtext" class="text-sm sm:text-base text-gray-500 mb-8">
+            Sach-sach batana, dil se... 🥺💕
+        </p>
+
+        <!-- Action Buttons Area -->
+        <div id="buttons-wrapper" class="flex flex-wrap items-center justify-center gap-4 min-h-[60px]">
+            <!-- Allowed (Target) Button -->
+            <button id="allow-btn" class="px-8 py-3.5 rounded-2xl bg-gradient-to-r from-rose-500 to-pink-600 hover:from-rose-600 hover:to-pink-700 text-white font-bold text-lg shadow-lg shadow-rose-500/40 transform hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer z-20">
+                Yes 💖
+            </button>
+
+            <!-- Dodging (Forbidden) Button -->
+            <button id="dodge-btn" class="dodging-btn px-8 py-3.5 rounded-2xl bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold text-lg border-2 border-gray-300 shadow-md cursor-pointer z-30">
+                No 🙈
+            </button>
+        </div>
+
+    </main>
+
+    <!-- Final Celebration Screen (Hidden Initially) -->
+    <section id="final-screen" class="hidden glass-card rounded-3xl w-full max-w-md p-8 text-center relative z-10">
+        <div class="text-6xl mb-4 heartbeat">🥰💑🌹</div>
+        <h2 class="font-romantic text-4xl sm:text-5xl text-rose-600 mb-3">
+            I Knew It! I Love You Too!
+        </h2>
+        <p class="text-gray-700 text-base sm:text-lg font-medium mb-6 leading-relaxed">
+            Tumne saare sawalon ke bilkul sahi jawab diye! Ab jaldi se apni pyaari si <span class="text-rose-600 font-bold">Voice</span> bhejo aur <span class="text-rose-600 font-bold">Ghumne</span> chalne ke liye ready ho jao! ✨💖
+        </p>
+
+        <!-- Summary Badge Box -->
+        <div class="bg-rose-50/90 border border-rose-200 rounded-2xl p-4 mb-6 text-left space-y-2 text-sm text-gray-700">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-heart text-rose-500"></i>
+                <span>Love Status: <strong class="text-rose-600">Yes, Forever! ❤️</strong></span>
+            </div>
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-microphone-lines text-rose-500"></i>
+                <span>Voice Note: <strong class="text-rose-600">Coming Soon 🎙️</strong></span>
+            </div>
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-star text-rose-500"></i>
+                <span>Best Friend Initial: <strong class="text-rose-600">A ✨</strong></span>
+            </div>
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-car-side text-rose-500"></i>
+                <span>Date / Ghumne Chalna: <strong class="text-rose-600">100% Confirmed 🛵💨</strong></span>
+            </div>
+        </div>
+
+        <button id="replay-btn" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-rose-500 to-pink-600 text-white font-bold text-lg shadow-lg shadow-rose-500/40 hover:scale-[1.02] active:scale-95 transition-all cursor-pointer">
+            Phir Se Khelein? 🔄💕
+        </button>
+    </section>
+
+    <script>
+        /**
+         * Interactive Love Website Logic
+         * Handles:
+         * 1. Sequential questions with specific allowed & dodging buttons.
+         * 2. Smart screen-boundary-aware dodging mechanics for both Mouse & Touch devices.
+         * 3. Floating heart particles, sound effects (Tone.js), and confetti celebrations.
+         */
+
+        // Questions Configuration matching user requirements strictly
+        const questions = [
+            {
+                step: "Question 1 of 4",
+                icon: "💖",
+                question: "Are You Love Me? ❤️",
+                subtext: "Sach-sach batana, dil se... 🥺💕",
+                allowText: "Yes 💖",
+                dodgeText: "No 🙈",
+                taunts: [
+                    "No pe click nahi hoga! 😜",
+                    "Itni jaldi kya hai, Yes dabao! ❤️",
+                    "Arre arre, pakad ke dikhao! 😂",
+                    "Sirf Yes hi chalega yahan! 💕"
+                ]
+            },
+            {
+                step: "Question 2 of 4",
+                icon: "🎙️",
+                question: "Send Your Voice? 🎶",
+                subtext: "Tumhari pyaari si awaaz sunne ka mann hai... 🥰✨",
+                allowText: "Yes 🎤",
+                dodgeText: "No 🙊",
+                taunts: [
+                    "Awaaz toh sunani hi padegi! 🎶",
+                    "No button chhutti pe hai! 😜",
+                    "Bas Yes pe click karo jaldi! 💖",
+                    "Bhaag gaya No button! 😂"
+                ]
+            },
+            {
+                step: "Question 3 of 4",
+                icon: "✨",
+                question: "Your Bestfriend's Starting Name Letter?",
+                subtext: "Soch samajh ke choose karna... 😉💫",
+                allowText: "A 👑",
+                dodgeText: "S 🏃‍♂️",
+                taunts: [
+                    "'S' pe click nahi hoga! 😜",
+                    "Sirf 'A' hi asli bestfriend hai! ✨",
+                    "'S' toh bhaag gaya screen se! 😂",
+                    "Chupchap 'A' pe click karo! ❤️"
+                ]
+            },
+            {
+                step: "Question 4 of 4",
+                icon: "🛵",
+                question: "Kya Mere Saath Ghumne Chalogi? 🌹",
+                subtext: "Long drive, ice-cream aur dher saari baatein... 🍦🌅",
+                allowText: "Yes 🥳",
+                dodgeText: "No 🙅‍♀️",
+                taunts: [
+                    "Mana karna allowed nahi hai! 😜",
+                    "Chalo chalo, Yes dabao! 🛵💨",
+                    "No button ko pakadna namumkin hai! 😂",
+                    "Ghumne toh chalna hi padega! ❤️"
+                ]
+            }
+        ];
+
+        // State Variables
+        let currentIndex = 0;
+        let isDodgingActive = false;
+        let toastTimeout = null;
+        let audioInitialized = false;
+        let synth = null;
+
+        // DOM Elements
+        const questionCard = document.getElementById('question-card');
+        const finalScreen = document.getElementById('final-screen');
+        const progressDots = document.getElementById('progress-dots').children;
+        const questionIcon = document.getElementById('question-icon');
+        const stepLabel = document.getElementById('step-label');
+        const questionText = document.getElementById('question-text');
+        const questionSubtext = document.getElementById('question-subtext');
+        const buttonsWrapper = document.getElementById('buttons-wrapper');
+        const allowBtn = document.getElementById('allow-btn');
+        const dodgeBtn = document.getElementById('dodge-btn');
+        const tauntToast = document.getElementById('taunt-toast');
+        const replayBtn = document.getElementById('replay-btn');
+        const heartsContainer = document.getElementById('hearts-container');
+
+        /**
+         * Initialize Tone.js Synthesizer on first user interaction
+         */
+        async function initAudio() {
+            if (!audioInitialized && window.Tone) {
+                try {
+                    await Tone.start();
+                    synth = new Tone.PolySynth(Tone.Synth, {
+                        oscillator: { type: "sine" },
+                        envelope: { attack: 0.02, decay: 0.2, sustain: 0.1, release: 0.8 }
+                    }).toDestination();
+                    audioInitialized = true;
+                } catch (e) {
+                    console.warn("Audio init skipped:", e);
                 }
-                // If response is OK, let the default download happen
-            } catch (error) {
-                // If fetch fails due to CORS or local file restrictions, let the browser handle the click natively
-                console.warn("Could not pre-verify file existence. Allowing default download behavior.", error);
             }
         }
 
-        function showModal() {
-            const modal = document.getElementById('errorModal');
-            const content = document.getElementById('errorModalContent');
-            
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-            
-            // Small delay to trigger animation
-            setTimeout(() => {
-                modal.classList.remove('opacity-0');
-                content.classList.remove('scale-95');
-                content.classList.add('scale-100');
-            }, 10);
+        /**
+         * Play cute sound effects using Tone.js
+         */
+        function playSound(type) {
+            if (!audioInitialized || !synth) return;
+            try {
+                if (type === 'dodge') {
+                    synth.triggerAttackRelease("G5", "32n");
+                } else if (type === 'success') {
+                    synth.triggerAttackRelease(["C5", "E5", "G5"], "8n");
+                } else if (type === 'win') {
+                    const now = Tone.now();
+                    synth.triggerAttackRelease("C5", "8n", now);
+                    synth.triggerAttackRelease("E5", "8n", now + 0.12);
+                    synth.triggerAttackRelease("G5", "8n", now + 0.24);
+                    synth.triggerAttackRelease("C6", "4n", now + 0.36);
+                }
+            } catch (e) {}
         }
 
-        function closeModal() {
-            const modal = document.getElementById('errorModal');
-            const content = document.getElementById('errorModalContent');
+        /**
+         * Spawn continuous floating hearts in background
+         */
+        function createFloatingHeart() {
+            const heart = document.createElement('div');
+            const emojis = ['❤️', '💖', '💕', '💗', '💓', '🌹', '✨'];
+            heart.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+            heart.className = 'floating-heart';
             
-            modal.classList.add('opacity-0');
-            content.classList.remove('scale-100');
-            content.classList.add('scale-95');
+            const size = Math.random() * 20 + 16; // 16px to 36px
+            const left = Math.random() * 100; // 0% to 100vw
+            const duration = Math.random() * 5 + 6; // 6s to 11s
+            
+            heart.style.left = `${left}vw`;
+            heart.style.fontSize = `${size}px`;
+            heart.style.animationDuration = `${duration}s`;
+            
+            heartsContainer.appendChild(heart);
             
             setTimeout(() => {
-                modal.classList.add('hidden');
-                modal.classList.remove('flex');
-            }, 300);
+                heart.remove();
+            }, duration * 1000);
         }
+
+        // Start generating floating hearts
+        setInterval(createFloatingHeart, 450);
+
+        /**
+         * Show a playful toast message when the user tries to click the dodging button
+         */
+        function showTaunt() {
+            const q = questions[currentIndex];
+            const msg = q.taunts[Math.floor(Math.random() * q.taunts.length)];
+            tauntToast.innerText = msg;
+            tauntToast.classList.remove('opacity-0', '-translate-y-4');
+            tauntToast.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                tauntToast.classList.remove('opacity-100', 'translate-y-0');
+                tauntToast.classList.add('opacity-0', '-translate-y-4');
+            }, 1800);
+        }
+
+        /**
+         * Move the forbidden button to a safe random coordinate anywhere on the screen
+         */
+        function dodgeButton(e) {
+            if (e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+            initAudio();
+            playSound('dodge');
+            showTaunt();
+
+            // Move button to document.body on first dodge so fixed coordinates work relative to viewport
+            if (!isDodgingActive) {
+                const rect = dodgeBtn.getBoundingClientRect();
+                document.body.appendChild(dodgeBtn);
+                dodgeBtn.style.position = 'fixed';
+                dodgeBtn.style.left = `${rect.left}px`;
+                dodgeBtn.style.top = `${rect.top}px`;
+                dodgeBtn.style.margin = '0';
+                isDodgingActive = true;
+            }
+
+            // Calculate viewport boundaries with safe padding
+            const padding = 20;
+            const btnWidth = dodgeBtn.offsetWidth || 110;
+            const btnHeight = dodgeBtn.offsetHeight || 52;
+            const maxX = window.innerWidth - btnWidth - padding;
+            const maxY = window.innerHeight - btnHeight - padding;
+
+            // Get allowBtn position so dodgeBtn never overlaps it
+            const allowRect = allowBtn.getBoundingClientRect();
+
+            let newX, newY;
+            let attempts = 0;
+
+            do {
+                newX = Math.max(padding, Math.floor(Math.random() * maxX));
+                newY = Math.max(padding + 45, Math.floor(Math.random() * maxY)); // +45 avoids top toast
+                attempts++;
+            } while (
+                attempts < 15 &&
+                newX < allowRect.right + 20 &&
+                newX + btnWidth > allowRect.left - 20 &&
+                newY < allowRect.bottom + 20 &&
+                newY + btnHeight > allowRect.top - 20
+            );
+
+            // Apply smooth jump + slight playful tilt
+            const randomRotate = (Math.random() - 0.5) * 24;
+            dodgeBtn.style.left = `${newX}px`;
+            dodgeBtn.style.top = `${newY}px`;
+            dodgeBtn.style.transform = `rotate(${randomRotate}deg) scale(1.05)`;
+        }
+
+        /**
+         * Reset the dodging button back inside the card cleanly for the next question
+         */
+        function resetDodgeButton() {
+            isDodgingActive = false;
+            dodgeBtn.style.position = 'relative';
+            dodgeBtn.style.left = 'auto';
+            dodgeBtn.style.top = 'auto';
+            dodgeBtn.style.transform = 'none';
+            buttonsWrapper.appendChild(dodgeBtn);
+        }
+
+        /**
+         * Update Progress Indicators
+         */
+        function updateProgressDots(index) {
+            for (let i = 0; i < progressDots.length; i++) {
+                if (i === index) {
+                    progressDots[i].className = "h-2.5 w-8 rounded-full bg-rose-500 transition-all duration-300";
+                } else if (i < index) {
+                    progressDots[i].className = "h-2.5 w-2.5 rounded-full bg-rose-400 transition-all duration-300";
+                } else {
+                    progressDots[i].className = "h-2.5 w-2.5 rounded-full bg-rose-200 transition-all duration-300";
+                }
+            }
+        }
+
+        /**
+         * Render Current Question with Smooth Animation
+         */
+        function renderQuestion(index) {
+            const q = questions[index];
+            resetDodgeButton();
+            updateProgressDots(index);
+
+            questionIcon.innerText = q.icon;
+            stepLabel.innerText = q.step;
+            questionText.innerText = q.question;
+            questionSubtext.innerText = q.subtext;
+            allowBtn.innerText = q.allowText;
+            dodgeBtn.innerText = q.dodgeText;
+
+            // Re-trigger entrance animation
+            questionCard.classList.remove('card-exit');
+            void questionCard.offsetWidth; // Force reflow
+            questionCard.classList.add('card-enter');
+        }
+
+        /**
+         * Handle Clicking the Allowed Button (Yes / A)
+         */
+        function handleAllowClick() {
+            initAudio();
+            
+            // Burst small celebratory hearts from the button
+            if (window.confetti) {
+                confetti({
+                    particleCount: 35,
+                    spread: 60,
+                    origin: { y: 0.6 },
+                    colors: ['#f43f5e', '#ec4899', '#fb7185', '#ffffff']
+                });
+            }
+
+            // Animate card out
+            questionCard.classList.remove('card-enter');
+            questionCard.classList.add('card-exit');
+
+            // Hide dodging button during transition
+            dodgeBtn.style.opacity = '0';
+            dodgeBtn.style.pointerEvents = 'none';
+
+            setTimeout(() => {
+                currentIndex++;
+                if (currentIndex < questions.length) {
+                    playSound('success');
+                    dodgeBtn.style.opacity = '1';
+                    dodgeBtn.style.pointerEvents = 'auto';
+                    renderQuestion(currentIndex);
+                } else {
+                    showFinalCelebration();
+                }
+            }, 340);
+        }
+
+        /**
+         * Show Grand Finale Screen with Confetti Rain
+         */
+        function showFinalCelebration() {
+            playSound('win');
+            resetDodgeButton();
+            questionCard.classList.add('hidden');
+            finalScreen.classList.remove('hidden');
+            finalScreen.classList.add('card-enter');
+
+            // Launch multi-burst romantic confetti
+            if (window.confetti) {
+                const duration = 3500;
+                const end = Date.now() + duration;
+
+                (function frame() {
+                    confetti({
+                        particleCount: 5,
+                        angle: 60,
+                        spread: 55,
+                        origin: { x: 0 },
+                        colors: ['#e11d48', '#ff4d6d', '#ffb3c1', '#ffd700']
+                    });
+                    confetti({
+                        particleCount: 5,
+                        angle: 120,
+                        spread: 55,
+                        origin: { x: 1 },
+                        colors: ['#e11d48', '#ff4d6d', '#ffb3c1', '#ffd700']
+                    });
+
+                    if (Date.now() < end) {
+                        requestAnimationFrame(frame);
+                    }
+                }());
+            }
+        }
+
+        /**
+         * Event Listeners for Dodging Button (Mouse Hover, Click, and Mobile Touch)
+         */
+        dodgeBtn.addEventListener('mouseover', dodgeButton);
+        dodgeBtn.addEventListener('touchstart', dodgeButton, { passive: false });
+        dodgeBtn.addEventListener('click', dodgeButton);
+
+        /**
+         * Event Listener for Allowed Button
+         */
+        allowBtn.addEventListener('click', handleAllowClick);
+
+        /**
+         * Replay Button Listener
+         */
+        replayBtn.addEventListener('click', () => {
+            currentIndex = 0;
+            dodgeBtn.style.opacity = '1';
+            dodgeBtn.style.pointerEvents = 'auto';
+            finalScreen.classList.add('hidden');
+            finalScreen.classList.remove('card-enter');
+            questionCard.classList.remove('hidden');
+            renderQuestion(0);
+        });
+
+        /**
+         * Keep dodging button inside viewport if screen resizes
+         */
+        window.addEventListener('resize', () => {
+            if (isDodgingActive) {
+                dodgeButton();
+            }
+        });
     </script>
 </body>
 </html>
 
+```
